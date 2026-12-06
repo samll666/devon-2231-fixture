@@ -1,0 +1,77 @@
+# Blender 5.0.1 MTL File: 'None'
+# www.blender.org
+
+newmtl tripo_mat_e09d4cfe-dc5f-4323-b0fc-f193b16e4bdd
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd orbital_sander_3d_model_basecolor.png
+map_Pr orbital_sander_3d_model_roughness.exr
+map_Pm orbital_sander_3d_model_metallic.exr
+map_Bump -bm 0.42 orbital_sander_3d_model_normal.exr
+
+newmtl DEVON_Black_Steel
+Ka 0.04 0.04 0.04
+Kd 0.025 0.024 0.025
+Ks 0.29 0.29 0.29
+Ns 310
+Pr 0.23
+Pm 0.68
+illum 2
+
+newmtl DEVON_Dark_Interior
+Ka 0.015 0.015 0.015
+Kd 0.022 0.020 0.020
+Ks 0.03 0.03 0.03
+illum 2
+
+newmtl DEVON_Red_Inner_Baffle
+Ka 0.050 0.008 0.008
+Kd 0.38 0.044 0.036
+Ks 0.075 0.06 0.055
+Ns 32
+Pr 0.55
+illum 2
+
+newmtl DEVON_Power_Cord_Rubber
+Kd 0.019 0.019 0.021
+Ks 0.16 0.16 0.16
+Ns 66
+Pr 0.49
+illum 2
+
+newmtl DEVON_Repair_Red_Shade
+Kd 0.45 0.040 0.032
+Ks 0.07 0.06 0.05
+Pr 0.63
+illum 2
+
+newmtl DEVON_Repair_Alloy
+Kd 0.24 0.245 0.250
+Ks 0.35 0.36 0.37
+Pr 0.5
+illum 2
+
+newmtl DEVON_Clamp_Black_Rod
+Kd 0.031 0.028 0.022
+Ks 0.3 0.27 0.23
+Pr 0.32
+illum 2
+
+newmtl DEVON_Repair_Rear_Skin
+Kd 0.39 0.035 0.025
+Ks 0.075 0.065 0.059
+Pr 0.57
+illum 2
+map_Kd rear-shell-restoration.png
+
+newmtl DEVON_Nameplate
+Kd 1 1 1
+Ks 0.15 0.15 0.15
+Ns 72
+Pr 0.45
+map_Kd nameplate.png
+map_Pr nameplate_roughness.exr

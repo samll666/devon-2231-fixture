@@ -1,0 +1,173 @@
+{
+  "parts": {
+    "assembly_complete.step": {
+      "valid": true,
+      "solid_count": 19,
+      "volume_mm3": 646578.81,
+      "bbox_min": [
+        -111.0,
+        -35.0,
+        0.0
+      ],
+      "bbox_max": [
+        52.0,
+        35.0,
+        146.0
+      ],
+      "size_xyz": [
+        163.0,
+        70.0,
+        146.0
+      ]
+    },
+    "assembly_fixture_only.step": {
+      "valid": true,
+      "solid_count": 17,
+      "volume_mm3": 146036.73,
+      "bbox_min": [
+        -42.0,
+        -34.0,
+        57.5
+      ],
+      "bbox_max": [
+        34.0,
+        34.0,
+        142.0
+      ],
+      "size_xyz": [
+        76.0,
+        68.0,
+        84.5
+      ]
+    },
+    "devon_2231_body.step": {
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 454450.62,
+      "bbox_min": [
+        -111.0,
+        -35.0,
+        0.0
+      ],
+      "bbox_max": [
+        52.0,
+        35.0,
+        118.0
+      ],
+      "size_xyz": [
+        163.0,
+        70.0,
+        118.0
+      ]
+    },
+    "fixture_fasteners.step": {
+      "valid": true,
+      "solid_count": 12,
+      "volume_mm3": 5757.32,
+      "bbox_min": [
+        -40.4,
+        -27.175,
+        121.1
+      ],
+      "bbox_max": [
+        32.4,
+        33.8,
+        142.0
+      ],
+      "size_xyz": [
+        72.8,
+        60.975,
+        20.9
+      ]
+    },
+    "fixture_fixed_saddle.step": {
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 93794.41,
+      "bbox_min": [
+        -42.0,
+        -34.0,
+        57.5
+      ],
+      "bbox_max": [
+        34.0,
+        30.5,
+        134.0
+      ],
+      "size_xyz": [
+        76.0,
+        64.5,
+        76.5
+      ]
+    },
+    "fixture_liners.step": {
+      "valid": true,
+      "solid_count": 3,
+      "volume_mm3": 6986.5,
+      "bbox_min": [
+        -31.5,
+        -23.45,
+        58.5
+      ],
+      "bbox_max": [
+        26.5,
+        23.45,
+        119.9
+      ],
+      "size_xyz": [
+        58.0,
+        46.9,
+        61.4
+      ]
+    },
+    "fixture_removable_jaw.step": {
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 39498.49,
+      "bbox_min": [
+        -42.0,
+        15.5,
+        57.5
+      ],
+      "bbox_max": [
+        34.0,
+        34.0,
+        134.0
+      ],
+      "size_xyz": [
+        76.0,
+        18.5,
+        76.5
+      ]
+    },
+    "robot_mounting_plate_ref.step": {
+      "valid": true,
+      "solid_count": 1,
+      "volume_mm3": 46091.46,
+      "bbox_min": [
+        -43.0,
+        -31.5,
+        134.0
+      ],
+      "bbox_max": [
+        35.0,
+        31.5,
+        146.0
+      ],
+      "size_xyz": [
+        78.0,
+        63.0,
+        12.0
+      ]
+    }
+  },
+  "interferences_mm3": {
+    "devon_2231_body__vs__fixture_fixed_saddle": 0.0,
+    "devon_2231_body__vs__fixture_removable_jaw": 0.0,
+    "devon_2231_body__vs__fixture_liners": 0.0,
+    "fixture_fixed_saddle__vs__fixture_removable_jaw": 0.0,
+    "robot_mounting_plate_ref__vs__fixture_fixed_saddle": 0.0,
+    "robot_mounting_plate_ref__vs__fixture_removable_jaw": 0.0,
+    "robot_mounting_plate_ref__vs__devon_2231_body": 0.0
+  }
+}

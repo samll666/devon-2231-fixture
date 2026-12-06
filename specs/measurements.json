@@ -1,0 +1,152 @@
+{
+  "project": "DEVON 2231-1-104 Robotic Quick-Change Waist Fixture",
+  "units": "mm",
+  "coordinate_system": {
+    "origin": "Center of 104x70mm sanding pad bottom surface (Z=0)",
+    "X": "+X = Front (switch / finger-attachment side), -X = Rear (tail handle / power cord side)",
+    "Y": "+Y = Left (DEVON embossed side), -Y = Right (black nameplate side)",
+    "Z": "+Z = Up (from sanding pad bottom surface toward top palm hood and robot mounting plate)"
+  },
+  "robot_mounting_plate_exact_from_SLDPRT": {
+    "source": "机器侧连接板.SLDPRT (Parasolid B-Rep extracted exact values)",
+    "outer_diameter": 78.0,
+    "outer_radius": 39.0,
+    "flat_to_flat_width_Y": 63.0,
+    "thickness_Z": 12.0,
+    "fixture_mating_face": "Flat top/front face (Z_local = 12.0 mm), mounted horizontally on top of fixture bridge",
+    "fixture_mounting_holes": {
+      "count": 4,
+      "thread": "M6x1.0 through-hole (pilot dia 5.0 mm)",
+      "pattern_square_mm": [44.55, 44.55],
+      "pcd_mm": 63.003,
+      "coords_xy": [
+        [-22.275, -22.275],
+        [-22.275, 22.275],
+        [22.275, -22.275],
+        [22.275, 22.275]
+      ]
+    },
+    "robot_side_features_for_clearance": {
+      "center_spigot_recess": {"diameter": 25.0, "depth_from_robot_face": 4.0},
+      "m4_cbore_holes": {"y": 14.5, "x_list": [-20.0, 0.0, 20.0], "cbore_dia": 8.0, "thru_dia": 4.5},
+      "m5_cbore_holes": {"y": -6.0, "x_list": [-19.0, 19.0], "cbore_dia": 10.0, "thru_dia": 5.5}
+    }
+  },
+  "sander_2231_1_104": {
+    "factory_exact_specs": {
+      "power_W": 170,
+      "rpm_no_load": 15000,
+      "orbit_diameter_mm": 1.4,
+      "orbit_radius_mm": 0.7,
+      "mass_kg": 1.0,
+      "pad_length_X": 104.0,
+      "pad_width_Y": 70.0,
+      "sandpaper_size_mm": [76.0, 140.0]
+    },
+    "calibrated_body_dimensions_mm": {
+      "note": "Calibrated across 6 orthographic real photos (05, 13, 14, 23, 34, 36, 41) anchored to exact 104.0x70.0mm base pad with parallax correction. Accuracy ~+/-1.0mm; verify waist dims with caliper before CNC machining.",
+      "soft_pad": {"length_X": 104.0, "width_Y": 70.0, "z_bottom": 0.0, "z_top": 5.5, "corner_r": 2.0,
+        "bottom_screw_holes_xy": [[-30.5, -17.2], [-30.5, 17.2], [30.5, -17.2], [30.5, 17.2]],
+        "finger_slots_xy": [[30.0, -6.3], [30.0, 6.3]]},
+      "alu_base_plate": {"length_X": 104.0, "width_Y": 70.0, "z_bottom": 5.5, "z_top": 9.5, "rim_z_top": 14.5, "corner_r": 3.0},
+      "paper_clamps": {"front_x": 47.0, "rear_x": -47.0, "z_max": 21.5, "clearance_zone_z_max": 24.0},
+      "vibration_pillars": {"z_bottom": 12.0, "z_top": 19.0, "x_pos": [-26.0, 26.0], "y_pos": [-20.0, 20.0]},
+      "lower_skirt": {
+        "z_bottom": 18.5,
+        "z_bead_bottom": 27.0,
+        "z_bead_top": 30.0,
+        "z_wall_top": 46.5,
+        "x_rear": -43.5,
+        "x_front": 45.0,
+        "length_X": 88.5,
+        "width_Y": 53.0,
+        "bead_width_Y": 55.5,
+        "bead_length_X": 90.5,
+        "corner_r": 8.0,
+        "devon_recess_left": {"x_range": [-25.0, 27.0], "z_range": [31.5, 44.0], "depth": 1.2},
+        "nameplate_recess_right": {"x_range": [-28.0, 28.0], "z_range": [31.5, 44.0], "depth": 0.8}
+      },
+      "lower_shoulder_slope": {
+        "z_bottom": 46.5,
+        "z_top": 57.0,
+        "bottom_x": [-43.5, 45.0],
+        "bottom_y_half": 26.5,
+        "top_x": [-33.0, 28.0],
+        "top_y_half": 21.0
+      },
+      "waist_clamping_zone": {
+        "z_bottom": 57.0,
+        "z_top": 87.5,
+        "height_Z": 30.5,
+        "x_rear": -33.0,
+        "x_front": 28.0,
+        "length_X": 61.0,
+        "width_Y_front": 39.5,
+        "width_Y_mid": 42.0,
+        "width_Y_rear": 43.0,
+        "corner_r": 8.0,
+        "front_vent_louvers": {"z_range": [70.0, 81.0], "width_Y": 24.0, "rows": 2, "cols": 3},
+        "side_decorative_ribs": {"count": 3, "z_range": [60.0, 74.0]}
+      },
+      "top_palm_hood": {
+        "z_bottom": 87.5,
+        "z_crown": 118.0,
+        "x_front_nose": 38.0,
+        "x_rear_blend": -36.0,
+        "max_width_Y": 58.0,
+        "crown_flat_x_range": [-24.0, 14.0],
+        "crown_flat_y_half": 22.0,
+        "top_screws_xy": [[16.5, -14.0], [16.5, 14.0], [-45.5, 0.0]],
+        "top_screw_cbore_dia": 8.5,
+        "front_top_grille_x_range": [23.5, 32.5],
+        "front_rocker_switch": {"x_face": 38.0, "z_range": [91.0, 105.0], "width_Y": 16.0}
+      },
+      "rear_tail_handle": {
+        "x_start": -33.0,
+        "x_end_red": -74.0,
+        "z_top_start": 111.0,
+        "z_top_end": 107.0,
+        "z_bottom_start": 87.5,
+        "z_bottom_end": 82.0,
+        "pommel_drop_z": 77.5,
+        "width_Y_start": 44.0,
+        "width_Y_end": 32.0,
+        "lower_side_vents": {"slots_per_side": 5, "x_range": [-63.0, -37.0], "z_range": [86.0, 96.0]},
+        "upper_side_vents": {"slots_per_side": 3, "x_range": [-65.0, -52.0], "z_range": [103.0, 107.0]}
+      },
+      "cord_guard": {
+        "x_start": -74.0,
+        "x_end": -111.0,
+        "z_center": 94.0,
+        "dia_base": 24.0,
+        "dia_tip": 13.0
+      }
+    }
+  },
+  "fixture_design_contract": {
+    "material_main": "6061-T6 Aluminum Alloy (CNC machined, hard anodized)",
+    "material_liner": "Shore 70A Polyurethane / Silicone anti-slip anti-vibration pad, 2.0 mm thick",
+    "mounting_orientation": "Robot mounting plate sits horizontally on top of the fixture bridge, centered at X=-4.0mm, Y=0.0mm (above sander CG & waist center), with its 63.0mm flat sides parallel to the sander Y-axis (left/right) so it stays strictly inside the 70.0mm sander width.",
+    "overall_envelope_target": {
+      "max_width_Y_mm": 68.0,
+      "strictly_less_than_pad_width_70mm": true,
+      "max_length_X_mm": 86.0,
+      "strictly_less_than_pad_length_104mm": true
+    },
+    "architecture": {
+      "part_1_fixed_main_body": "Monolithic CNC L-saddle (top bridge + right-side waist jaw + front/rear corner datum stops + lower shoulder rest). Bolts permanently to Robot Mounting Plate via 4x M6 SHCS (44.55x44.55mm) countersunk from underside/top clearance pockets. Never loosened during sander swap.",
+      "part_2_removable_clamp_jaw": "Left-side CNC waist clamping jaw with 2x Ø5mm H7/g6 dowel pin alignment holes and 2x M6 quick-change clamping bolts (ISO 4762 M6x25 + Nord-Lock / spring lock washers + captive washers) threading into steel Helicoil/threaded bosses on the fixed main body.",
+      "part_3_vibration_liners": "2.0mm Shore 70A PU/silicone pads bonded inside fixed jaw, removable jaw, and top arch contact zone to absorb 250Hz vibration and accommodate +/-0.5mm plastic housing injection tolerance while maintaining positive hard-stop datum repeatability.",
+      "part_4_robot_plate_ref": "Exact 1:1 B-Rep reconstruction of 机器侧连接板.SLDPRT (Ø78mm, 63mm flats, 12mm thick, 4x M6 @ 44.55x44.55mm, robot-side spigot & 5x cbore holes) included in assembly for interference check."
+    },
+    "quick_change_operation": "Loosen/remove 2x M6 bolts on the left removable jaw -> lift off jaw -> slide worn sander straight out sideways (-/+Y) without detaching power cord or finger attachment -> insert new sander firmly against right/rear/top datum stops -> reinstall jaw on 2 dowel pins & tighten 2x M6 bolts.",
+    "clearances_mandatory": [
+      "Full clearance for bottom vibrating base plate (70x104mm +/-0.7mm dynamic orbit = 71.4x105.4mm) and paper clamps (Z <= 24mm)",
+      "Zero interference with front finger attachment (+X beyond +52mm, Z <= 15mm)",
+      "Front waist cooling louvers (X=+28mm, Z=70..81mm) completely unobstructed",
+      "Front rocker switch (X=+38mm, Z=91..105mm) completely accessible",
+      "Rear tail handle lower exhaust vents and power cord boot (-X beyond -33mm) completely unobstructed",
+      "All 4x M6 plate bolts and 2x M6 quick-change bolts accessible with standard 5mm hex key"
+    ]
+  }
+}
