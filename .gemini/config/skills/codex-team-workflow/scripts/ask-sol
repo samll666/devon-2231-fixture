@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# ask-sol：总指挥把活派给 GPT（Codex 命令行）
+#   ask-sol <目录> "任务"                    写代码（GPT-6.2 Sol）
+#   ask-sol --resume <会话ID> <目录> "追加"  接着上次干
+#   ask-sol --review <目录> ["补充要求"]     终审改动（Sol，目录须是 git 仓库）
+#   ask-sol --image <目录> "画面要求"        出图，存进 <目录>/images
+#   ask-sol --research <目录> "问题"         上网查资料，结论附来源
+#   ask-sol --check                          自检
+set -euo pipefail
+CODEX="$(command -v codex || true)"
+APP=/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app
+[ -n "$CODEX" ] || CODEX="$APP/Contents/MacOS/codex"
+WORK=gpt-6.2-sol
+REVIEW=gpt-6.2-sol
+EFFORT="model_reasoning_effort=\"${SOL_EFFORT:-xhigh}\""
+LOG="$HOME/.ask-sol/$(date +%Y%m%d-%H%M%S)"
+mkdir -p "$HOME/.ask-sol"
+
+RULES='规则：只做任务写明的，不顺手加功能；接口已定死的不改。
+任务里的事实和代码或数据对不上时，先停下来指出。不装依赖、不提交、不推送。
+最后用中文交回：改了哪些文件、怎么测的、测试结果。'
+
+REVIEW_ASK='你是终审，只看不改。先用 git status 和 git diff（含未跟踪的新文件）
+看清全部改动，必要时跑测试，对照验收标准逐条审查。问题分两级：
+【挡上线】= 会算错钱、丢数据、越权、发错消息、让发布出事故，且说得清怎么发生；
+其他都是【建议】，不挡上线。中文输出：先写结论（通过／不通过），再列两级问题。'
+
+need() { [ "$1" -ge "$2" ] || { echo "参数不对，用法见脚本开头" >&2; exit 2; }; }
+
+run() {  # run <名字> <codex 参数...>
+  local name="$1"; shift
+  local out="$LOG-$name.md" err="$LOG-$name.log"
+  if ! "$CODEX" "$@" -o "$out" </dev/null >/dev/null 2>"$err"; then
+    echo "Codex 运行失败，日志：$err"; tail -n 20 "$err"; exit 1
+  fi
+  echo "会话ID：$(awk '/^session id:/{print $3; exit}' "$err")"
+  echo "过程日志：$err"
+  echo "----- GPT 的汇报 -----"
+  cat "$out"; echo
+}
+
+case "${1:-}" in
+  --check)
+    [ -x "$CODEX" ] || { echo "没找到 Codex：请先装 ChatGPT 桌面版"; exit 1; }
+    "$CODEX" login status </dev/null >/dev/null 2>&1 ||
+      { echo "Codex 未登录：打开 ChatGPT 桌面版登录"; exit 1; }
+    run check exec -m $WORK -c 'model_reasoning_effort="low"' -s read-only \
+      --skip-git-repo-check -C "$(mktemp -d)" "只回复这一句：GPT 已接通" ;;
+  --resume)
+    need $# 4; cd "$3"
+    run resume exec resume "$2" -m $WORK -c "$EFFORT" \
+      -c 'sandbox_mode="workspace-write"' "$4 $RULES" ;;
+  --review)
+    need $# 2; cd "$2"
+    git rev-parse --is-inside-work-tree >/dev/null 2>&1 ||
+      { echo "不是 git 仓库，先 git init 并提交一次"; exit 1; }
+    run review exec -m $REVIEW -c "$EFFORT" -s read-only -C . \
+      "$REVIEW_ASK ${3:-}" ;;
+  --image)
+    need $# 3; mkdir -p "$2/images"
+    run image exec -m $REVIEW -s workspace-write --skip-git-repo-check -C "$2" \
+      "用图片生成能力出图，每个画面 2 到 3 版，存进 ./images/，文件名用英文。
+中文交回每张图的路径和一句说明。画面要求：$3" ;;
+  --research)
+    need $# 3
+    run research exec -m $REVIEW -s workspace-write --skip-git-repo-check -C "$2" \
+      "上网查资料回答问题：多个来源互相核对，结论附网址，查不到就直说。
+中文交回，先写结论。问题：$3" ;;
+  -*|"") need 0 1 ;;
+  *)
+    need $# 2
+    run work exec -m $WORK -c "$EFFORT" -s workspace-write \
+      --skip-git-repo-check -C "$1" "$2 $RULES" ;;
+esac
